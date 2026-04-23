@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Marjoo 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 100px;
+      font-size: 42px;
+      color: white;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h2 {
+      color: white;
+      margin-top: 10px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 20px;
+      margin: 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 0 20px #ff4d6d;
+    }
+
+    #yes:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 50px #ff4d6d;
+    }
+
+    #no {
+      background: white;
+      position: absolute;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {transform: translateY(0); opacity:1;}
+      100% {transform: translateY(-900px); opacity:0;}
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Hey Marjoo....!!!!!</h1>
+<h2>Tmi ki amr baccha arur ma hoba? 🫢💕</h2>
+
+<button id="yes" onclick="yesClicked()">Yes 💖</button>
+<button id="no" onmouseover="moveButton()">No 😢</button>
+
+<script>
+function yesClicked() {
+  document.body.innerHTML = `
+    <h1 style="color:white; margin-top:120px; animation: fadeIn 2s;">
+      I knew you'd say YES, Marjoo 😍💖
+    </h1>
+    <h2 style="color:black;">Ami jantam tmi yes chap diba😗😝 Now you're mine forever 😏❤️</h2>
+  `;
+
+  // create heart explosion
+  for(let i=0;i<50;i++){
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.style.position = "absolute";
+    heart.style.left = Math.random()*window.innerWidth + "px";
+    heart.style.top = Math.random()*window.innerHeight + "px";
+    heart.style.fontSize = "25px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove()},2000);
+  }
+}
+
+function moveButton() {
+  var x = Math.random() * (window.innerWidth - 100);
+  var y = Math.random() * (window.innerHeight - 50);
+  var btn = document.getElementById("no");
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+// floating hearts continuously
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.bottom = "0px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+
+}, 250);
+</script>
+
+</body>
+</html>
